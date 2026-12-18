@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3d66"/><stop offset="0.55" stop-color="#0b1a2e"/><stop offset="1" stop-color="#040912"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3b4"/><stop offset="0.5" stop-color="#eab45f"/><stop offset="1" stop-color="#c58832"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8beaf6"/><stop offset="1" stop-color="#0e9bcf"/></linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="132" fill="url(#bg)" stroke="rgba(125,211,252,.35)" stroke-width="10"/>
+  <g transform="translate(128 110) scale(4.6)">
+    <path d="M36 13.5H22.5A5.5 5.5 0 0 0 17 19v28a5.5 5.5 0 0 0 5.5 5.5h19A5.5 5.5 0 0 0 47 47V27.5L36 13.5Z" fill="rgba(255,255,255,.08)" stroke="url(#cyan)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M36 13.5V22a4.5 4.5 0 0 0 4.5 4.5h6.5" fill="none" stroke="url(#cyan)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M24.4 43.2 31.3 27.5h3.1l6.9 15.7h-4.1l-1.35-3.3h-6.05l-1.35 3.3h-4.05Zm6.0-6.5h3.25L32 32.4l-1.6 4.3Z" fill="url(#gold)"/>
+    <circle cx="47.2" cy="47.8" r="5.1" fill="#0b1626" stroke="url(#gold)" stroke-width="1.8"/>
+    <path d="m44.9 47.8 1.6 1.6 3.2-3.3" fill="none" stroke="#f7d999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="328" y="356" width="122" height="58" rx="18" fill="#e6ad55"/>
+  <text x="389" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="800" fill="#0e1828">PDF</text>
+</svg>

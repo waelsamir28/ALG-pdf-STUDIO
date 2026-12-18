@@ -1,0 +1,69 @@
+name: Build Windows EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Build Portable + Installer (x64)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      ELECTRON_BUILDER_CACHE: ${{ github.workspace }}\.cache\electron-builder
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer (React + pdf.js worker + fonts offline)
+        run: npm run build
+
+      - name: Package Windows portable and installer EXE
+        run: npx --no-install electron-builder --win --x64 --publish never
+
+      - name: Show build output
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path release -File | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release/checksums | Out-Null
+          Get-FileHash release/*.exe -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $([System.IO.Path]::GetFileName($_.Path))" } |
+            Set-Content -Encoding ascii release/checksums/SHA256SUMS.txt
+          Get-Content release/checksums/SHA256SUMS.txt
+
+      - name: Upload EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALG-PDF-STUDIO-Windows-x64-${{ github.run_number }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/latest.yml
+            release/checksums/SHA256SUMS.txt
+
+      # ملاحظة: مجلد admin-keygen لا يُنسخ إلى dist ولا يشمله electron-builder،
+      # ولذلك لا يظهر في أي من ملفات الـ EXE أو الـ Artifacts.

@@ -1,0 +1,92 @@
+{
+  "name": "alg-pdf-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "desktop:start": "electron .",
+    "dist:win": "npm run build && electron-builder --win --x64",
+    "desktop:portable": "npm run build && electron-builder --win portable --x64",
+    "desktop:installer": "npm run build && electron-builder --win nsis --x64",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "node-machine-id": "^1.1.12",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/cairo": "^5.3.1",
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.18.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.94.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  },
+  "productName": "ALG - PDF STUDIO",
+  "main": "electron/main.cjs",
+  "author": "Wael El-Gammal",
+  "license": "UNLICENSED",
+  "description": "ALG - PDF STUDIO — استوديو PDF احترافي لسطح المكتب يعمل محلياً 100% دون إنترنت",
+  "build": {
+    "appId": "com.alg.pdfstudio",
+    "productName": "ALG - PDF STUDIO",
+    "copyright": "Copyright © 2026 Wael El-Gammal",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "compression": "normal",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "node_modules/node-machine-id/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "ALG-PDF-STUDIO",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "ALG - PDF STUDIO",
+      "uninstallDisplayName": "ALG - PDF STUDIO",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "ALG-PDF-STUDIO-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ALG-PDF-STUDIO-Portable-${version}-${arch}.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  }
+}
